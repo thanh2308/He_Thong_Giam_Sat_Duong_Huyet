@@ -1,0 +1,11 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {"label":"GlucoCare: Backend local","type":"shell","command":"powershell","args":["-NoProfile","-ExecutionPolicy","Bypass","-File","${workspaceFolder}/scripts/maven.ps1","-f","${workspaceFolder}/backend/pom.xml","spring-boot:run","-Dspring-boot.run.profiles=local"],"options":{"cwd":"${workspaceFolder}/backend"},"isBackground":true,"problemMatcher":[]},
+    {"label":"GlucoCare: Nutrition","type":"shell","command":"${workspaceFolder}/nutrition-engine/.venv/Scripts/python.exe","args":["-m","uvicorn","main:app","--host","0.0.0.0","--port","8001"],"options":{"cwd":"${workspaceFolder}/nutrition-engine"},"isBackground":true,"problemMatcher":[]},
+    {"label":"GlucoCare: Web","type":"shell","command":"npm","args":["run","dev"],"options":{"cwd":"${workspaceFolder}/doctor-web"},"isBackground":true,"problemMatcher":[]},
+    {"label":"GlucoCare: Mobile","type":"shell","command":"npm","args":["start"],"options":{"cwd":"${workspaceFolder}/mobile-app"},"isBackground":true,"problemMatcher":[]},
+    {"label":"GlucoCare: Backend tests","type":"shell","command":"powershell","args":["-NoProfile","-ExecutionPolicy","Bypass","-File","${workspaceFolder}/scripts/maven.ps1","-f","${workspaceFolder}/backend/pom.xml","test"],"group":"test","problemMatcher":[]},
+    {"label":"GlucoCare: Web build","type":"shell","command":"npm","args":["run","build"],"options":{"cwd":"${workspaceFolder}/doctor-web"},"group":"build","problemMatcher":[]}
+  ]
+}

@@ -1,0 +1,10 @@
+.git
+**/node_modules
+**/.venv
+.venv
+**/target
+**/dist
+**/.expo
+**/data
+**/*.log
+.env

@@ -1,0 +1,10 @@
+server:
+  port: ${PORT:8088}
+spring:
+  datasource:
+    url: jdbc:h2:file:./data/glucocare;MODE=PostgreSQL;DATABASE_TO_LOWER=TRUE;DEFAULT_NULL_ORDERING=HIGH
+    username: sa
+    password: ''
+app:
+  demo-enabled: ${DEMO_ENABLED:true}
+  demo-password: ${DEMO_PASSWORD:Demo@123456}

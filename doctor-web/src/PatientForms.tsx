@@ -1,0 +1,29 @@
+import type { FormEvent } from 'react';
+import type { Profile } from '../../shared/client';
+
+type Request = <T>(path: string, method?: string, data?: unknown) => Promise<T>;
+type Execute = (work: () => Promise<void>) => Promise<void>;
+const names = [['name', 'Họ tên', 'text'], ['age', 'Tuổi', 'number'], ['heightCm', 'Chiều cao (cm)', 'number'], ['weightKg', 'Cân nặng (kg)', 'number'], ['medications', 'Thuốc theo đơn', 'text'], ['conditions', 'Bệnh nền (để trống nếu không có)', 'text'], ['allergies', 'Mã dị ứng, cách nhau dấu phẩy (ví dụ soy)', 'text']] as const;
+function details(form: FormData) { return Object.fromEntries(names.map(([name,,type]) => [name, type === 'number' ? Number(form.get(name)) : String(form.get(name) || '')])); }
+function DetailFields({ profile }: { profile?: Profile }) {
+  const values: Record<string,string | number> = profile ? { name: profile.name, age: profile.age, heightCm: profile.height_cm, weightKg: profile.weight_kg, medications: profile.medications, conditions: profile.conditions, allergies: profile.allergies } : { age: 45, heightCm: 165, weightKg: 65 };
+  const limits: Record<string, [number,number]> = { age: [18,120], heightCm: [100,250], weightKg: [20,350] };
+  return <>{names.map(([name,label,type]) => <label key={name}>{label}<input name={name} type={type} defaultValue={values[name] ?? ''} required={['name','age','heightCm','weightKg'].includes(name)} maxLength={name === 'name' ? 150 : 1000} min={limits[name]?.[0]} max={limits[name]?.[1]} step={name === 'age' ? 1 : '0.1'}/></label>)}</>;
+}
+export function ProfileEditor({ profile, request, execute, busy, onUpdated }: { profile: Profile; request: Request; execute: Execute; busy: boolean; onUpdated: () => Promise<void> }) {
+  function save(e: FormEvent<HTMLFormElement>) { e.preventDefault(); const body=details(new FormData(e.currentTarget)); void execute(async () => { await request(`/patients/${profile.id}/profile`,'PUT',body); await onUpdated(); }); }
+  return <section className="panel"><div className="panel-head"><h2>Cập nhật hồ sơ bệnh nhân</h2></div><form className="form-grid" key={`${profile.id}-${profile.name}-${profile.allergies}-${profile.weight_kg}`} onSubmit={save}><DetailFields profile={profile}/><button className="primary" disabled={busy}>Lưu hồ sơ</button></form><p className="fine">Bệnh nền chưa có quy tắc sẽ dừng tạo khẩu phần để chuyên gia rà soát. Cập nhật dị ứng áp dụng cho lần gợi ý và ghi bữa tiếp theo.</p></section>;
+}
+export function CreatePatient({ request, execute, busy, onCreated }: { request: Request; execute: Execute; busy: boolean; onCreated: (id: string) => Promise<void> }) {
+  function create(e: FormEvent<HTMLFormElement>) {
+    e.preventDefault(); const form=e.currentTarget; const values=new FormData(form);
+    const target=Object.fromEntries(['fastingLow','fastingHigh','postmealHigh','mealCarbMin','mealCarbMax','mealKcalMin','mealKcalMax'].map(name=>[name,Number(values.get(name))]));
+    const body={ email:String(values.get('email')), initialPassword:String(values.get('initialPassword')), profile:details(values), target };
+    void execute(async () => { const created=await request<Profile>('/patients','POST',body); form.reset(); await onCreated(created.id); });
+  }
+  return <section className="panel"><div className="panel-head"><h2>Tạo bệnh nhân & phê duyệt mục tiêu ban đầu</h2></div><form onSubmit={create}><div className="form-grid"><label>Email đăng nhập<input name="email" type="email" required maxLength={200} autoComplete="off"/></label><label>Mật khẩu ban đầu<input name="initialPassword" type="password" required minLength={10} maxLength={72} autoComplete="new-password"/></label><DetailFields/></div><p className="fine">Bác sĩ nhập và duyệt mục tiêu riêng cho hồ sơ mới. Không tự sao chép mục tiêu từ bệnh nhân đang xem. Bệnh nhân nên đổi mật khẩu sau khi được bàn giao.</p><div className="form-grid">{([['fastingLow','Glucose thấp mục tiêu',80,70,150],['fastingHigh','Glucose cao trước ăn',130,80,200],['postmealHigh','Glucose cao sau ăn',180,100,250],['mealCarbMin','Carb tối thiểu (g/bữa)',40,10,150],['mealCarbMax','Carb tối đa (g/bữa)',65,10,150],['mealKcalMin','Năng lượng tối thiểu (kcal/bữa)',400,100,1500],['mealKcalMax','Năng lượng tối đa (kcal/bữa)',650,100,1500]] as const).map(([name,label,value,min,max])=><label key={name}>{label}<input name={name} type="number" defaultValue={value} min={min} max={max} step="0.1" required/></label>)}<button className="primary" disabled={busy}>Tạo hồ sơ & duyệt mục tiêu</button></div></form></section>;
+}
+export function PasswordForm({ request, execute, busy, onChanged }: { request: Request; execute: Execute; busy: boolean; onChanged: () => void }) {
+  function save(e: FormEvent<HTMLFormElement>) {e.preventDefault();const values=new FormData(e.currentTarget);if(values.get('newPassword')!==values.get('confirmation')){e.currentTarget.querySelector<HTMLInputElement>('[name=confirmation]')?.setCustomValidity('Mật khẩu xác nhận không khớp');e.currentTarget.reportValidity();return;}void execute(async()=>{await request('/auth/password','PUT',{currentPassword:values.get('currentPassword'),newPassword:values.get('newPassword')});onChanged();});}
+  return <section className="panel"><div className="panel-head"><h2>Đổi mật khẩu của bạn</h2></div><form className="form-grid" onSubmit={save}><label>Mật khẩu hiện tại<input name="currentPassword" type="password" autoComplete="current-password" required/></label><label>Mật khẩu mới<input name="newPassword" type="password" autoComplete="new-password" minLength={10} maxLength={72} required/></label><label>Xác nhận mật khẩu<input name="confirmation" type="password" autoComplete="new-password" minLength={10} maxLength={72} onChange={e=>e.target.setCustomValidity('')} required/></label><button disabled={busy} className="primary">Đổi mật khẩu & đăng xuất các phiên</button></form></section>;
+}

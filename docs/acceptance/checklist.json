@@ -1,0 +1,743 @@
+{
+  "source_pdf": "GlucoCare_Checklist_Hoan_Thien_He_Thong_04-11-2026.pdf",
+  "full_pdf_available_at_generation": false,
+  "updated": "2026-11-04",
+  "items": [
+    {
+      "id": "A01",
+      "priority": "P0",
+      "title": "Dựng lại Docker Compose đủ bốn thành phần",
+      "criterion": "Đối chiếu tiêu chí chi tiết trong PDF đã đọc đầu phiên; đây là chỉ mục diễn giải, không phải trích nguyên văn.",
+      "state": "MỘT PHẦN",
+      "evidence": "Compose đã build và verify lại; phải chạy lại smoke sau khi chốt catalog V4. Xem TEST_REPORT.md."
+    },
+    {
+      "id": "A02",
+      "priority": "P0",
+      "title": "Chạy lại Backend tests trên H2",
+      "criterion": "Đối chiếu tiêu chí chi tiết trong PDF đã đọc đầu phiên; đây là chỉ mục diễn giải, không phải trích nguyên văn.",
+      "state": "ĐÃ XÁC MINH",
+      "evidence": "52 JUnit H2, 0 failure/error ở lượt nguồn mới; .cache/final-backend.log."
+    },
+    {
+      "id": "A03",
+      "priority": "P0",
+      "title": "Chạy Backend tests trên PostgreSQL riêng",
+      "criterion": "Đối chiếu tiêu chí chi tiết trong PDF đã đọc đầu phiên; đây là chỉ mục diễn giải, không phải trích nguyên văn.",
+      "state": "CHƯA XÁC MINH",
+      "evidence": "Đang chạy bộ mở rộng trên database PostgreSQL mới bằng scripts/test-postgres.ps1."
+    },
+    {
+      "id": "A04",
+      "priority": "P0",
+      "title": "Chạy lại kiểm thử Python Nutrition Engine",
+      "criterion": "Đối chiếu tiêu chí chi tiết trong PDF đã đọc đầu phiên; đây là chỉ mục diễn giải, không phải trích nguyên văn.",
+      "state": "ĐÃ XÁC MINH",
+      "evidence": "15 pytest đạt, gồm 6 ca cũ và chất lượng catalog/snapshot; kiểm tra lại nếu sửa engine."
+    },
+    {
+      "id": "A05",
+      "priority": "P0",
+      "title": "Chạy lại Postman/Newman qua Nginx",
+      "criterion": "Đối chiếu tiêu chí chi tiết trong PDF đã đọc đầu phiên; đây là chỉ mục diễn giải, không phải trích nguyên văn.",
+      "state": "CHƯA XÁC MINH",
+      "evidence": "Cần chạy Newman trên source cuối, không dùng 24 request của đợt 02/11 thay thế."
+    },
+    {
+      "id": "A06",
+      "priority": "P0",
+      "title": "Build Web và typecheck Mobile",
+      "criterion": "Đối chiếu tiêu chí chi tiết trong PDF đã đọc đầu phiên; đây là chỉ mục diễn giải, không phải trích nguyên văn.",
+      "state": "MỘT PHẦN",
+      "evidence": "Web build và Mobile typecheck đã chạy; cần đối chiếu lần cuối sau thay đổi UI/catalog."
+    },
+    {
+      "id": "A07",
+      "priority": "P0",
+      "title": "Đánh dấu baseline bằng commit/tag và tài liệu",
+      "criterion": "Đối chiếu tiêu chí chi tiết trong PDF đã đọc đầu phiên; đây là chỉ mục diễn giải, không phải trích nguyên văn.",
+      "state": "MỘT PHẦN",
+      "evidence": "Có baseline-source.json và source-manifest.mjs; chưa có Git tag release cuối."
+    },
+    {
+      "id": "B01",
+      "priority": "P0",
+      "title": "Chuyển đổi mg/dL và mmol/L, giữ dữ liệu gốc",
+      "criterion": "Đối chiếu tiêu chí chi tiết trong PDF đã đọc đầu phiên; đây là chỉ mục diễn giải, không phải trích nguyên văn.",
+      "state": "ĐÃ XÁC MINH",
+      "evidence": "ApiIntegrationTest: 6.1 mmol/L →109.9 mg/dL, giữ original_unit/value."
+    },
+    {
+      "id": "B02",
+      "priority": "P0",
+      "title": "Thời điểm đo, UTC và đầy đủ bối cảnh",
+      "criterion": "Đối chiếu tiêu chí chi tiết trong PDF đã đọc đầu phiên; đây là chỉ mục diễn giải, không phải trích nguyên văn.",
+      "state": "ĐÃ XÁC MINH",
+      "evidence": "Đã thêm BEDTIME vào API/Web/Mobile/filter; FinalAcceptanceTest kiểm UTC và thời điểm trước ngủ."
+    },
+    {
+      "id": "B03",
+      "priority": "P0",
+      "title": "Idempotency khi gửi lại kết quả",
+      "criterion": "Đối chiếu tiêu chí chi tiết trong PDF đã đọc đầu phiên; đây là chỉ mục diễn giải, không phải trích nguyên văn.",
+      "state": "ĐÃ XÁC MINH",
+      "evidence": "ApiIntegrationTest bao phủ retry cùng/khác dữ liệu và hai request đồng thời."
+    },
+    {
+      "id": "B04",
+      "priority": "P0",
+      "title": "Phân biệt source và quality, không giả kết nối thiết bị",
+      "criterion": "Đối chiếu tiêu chí chi tiết trong PDF đã đọc đầu phiên; đây là chỉ mục diễn giải, không phải trích nguyên văn.",
+      "state": "ĐÃ XÁC MINH",
+      "evidence": "Web/Mobile có nhãn MANUAL/SMBG/CGM/SIMULATOR và chất lượng; demo nêu rõ chưa có thiết bị thật."
+    },
+    {
+      "id": "B05",
+      "priority": "P0",
+      "title": "Đối chiếu biểu đồ Web và Mobile",
+      "criterion": "Đối chiếu tiêu chí chi tiết trong PDF đã đọc đầu phiên; đây là chỉ mục diễn giải, không phải trích nguyên văn.",
+      "state": "MỘT PHẦN",
+      "evidence": "Hai biểu đồ cùng hợp đồng dữ liệu; cần đối chiếu ảnh/data native sau cài APK."
+    },
+    {
+      "id": "B06",
+      "priority": "P0",
+      "title": "Đối chiếu thống kê toàn bộ bộ lọc",
+      "criterion": "Đối chiếu tiêu chí chi tiết trong PDF đã đọc đầu phiên; đây là chỉ mục diễn giải, không phải trích nguyên văn.",
+      "state": "ĐÃ XÁC MINH",
+      "evidence": "AdminAndHistoryTest: ba reading 65/110/190(SUSPECT), valid mean 87.5, low 1, target 50%; phân trang không thay thống kê."
+    },
+    {
+      "id": "B07",
+      "priority": "P0",
+      "title": "Xuất trang hoặc toàn bộ CSV, giới hạn 10.000",
+      "criterion": "Đối chiếu tiêu chí chi tiết trong PDF đã đọc đầu phiên; đây là chỉ mục diễn giải, không phải trích nguyên văn.",
+      "state": "ĐÃ XÁC MINH",
+      "evidence": "E2E tải glucose-filtered.csv có BOM/nội dung; JUnit kiểm 10.000 hợp lệ và 10.001 trả 422, không cắt ngầm."
+    },
+    {
+      "id": "B08",
+      "priority": "P0",
+      "title": "Phân biệt tỷ lệ mẫu và CGM time-in-range",
+      "criterion": "Đối chiếu tiêu chí chi tiết trong PDF đã đọc đầu phiên; đây là chỉ mục diễn giải, không phải trích nguyên văn.",
+      "state": "ĐÃ XÁC MINH",
+      "evidence": "UI và tài liệu ghi rõ tỷ lệ bản ghi không phải CGM time-in-range; thống kê theo target hiện tại."
+    },
+    {
+      "id": "C01",
+      "priority": "P0",
+      "title": "Ngưỡng 53/54/69/70 mg/dL",
+      "criterion": "Đối chiếu tiêu chí chi tiết trong PDF đã đọc đầu phiên; đây là chỉ mục diễn giải, không phải trích nguyên văn.",
+      "state": "ĐÃ XÁC MINH",
+      "evidence": "AlertRulesTest có 53/54/69/70 và ngưỡng đúng bằng/cao hơn mục tiêu."
+    },
+    {
+      "id": "C02",
+      "priority": "P0",
+      "title": "Tăng glucose theo bối cảnh và mục tiêu cá nhân",
+      "criterion": "Đối chiếu tiêu chí chi tiết trong PDF đã đọc đầu phiên; đây là chỉ mục diễn giải, không phải trích nguyên văn.",
+      "state": "ĐÃ XÁC MINH",
+      "evidence": "AlertRulesTest phân biệt PRE_MEAL/POST_MEAL/BEDTIME và WARNING thay vì mặc định cấp cứu; chuyên môn ở C08 còn chờ."
+    },
+    {
+      "id": "C03",
+      "priority": "P0",
+      "title": "Dữ liệu quá khứ/nghi vấn không thành push trực tiếp",
+      "criterion": "Đối chiếu tiêu chí chi tiết trong PDF đã đọc đầu phiên; đây là chỉ mục diễn giải, không phải trích nguyên văn.",
+      "state": "ĐÃ XÁC MINH",
+      "evidence": "Historical/suspect test; NotificationDeliveryTest xác nhận không xếp live push cho bản cũ/nghi vấn."
+    },
+    {
+      "id": "C04",
+      "priority": "P0",
+      "title": "Cảnh báo độc lập Nutrition Engine",
+      "criterion": "Đối chiếu tiêu chí chi tiết trong PDF đã đọc đầu phiên; đây là chỉ mục diễn giải, không phải trích nguyên văn.",
+      "state": "ĐÃ XÁC MINH",
+      "evidence": "NutritionOutageTest dùng kết nối thực thất bại; glucose vẫn lưu và LOW_LEVEL_1 vẫn tạo."
+    },
+    {
+      "id": "C05",
+      "priority": "P0",
+      "title": "Vòng đời cảnh báo và vai trò",
+      "criterion": "Đối chiếu tiêu chí chi tiết trong PDF đã đọc đầu phiên; đây là chỉ mục diễn giải, không phải trích nguyên văn.",
+      "state": "MỘT PHẦN",
+      "evidence": "API lifecycle đã đạt; bộ E2E mở rộng đang kiểm UI chuyên viên resolve."
+    },
+    {
+      "id": "C06",
+      "priority": "P0",
+      "title": "ACK không tự giải quyết cảnh báo",
+      "criterion": "Đối chiếu tiêu chí chi tiết trong PDF đã đọc đầu phiên; đây là chỉ mục diễn giải, không phải trích nguyên văn.",
+      "state": "ĐÃ XÁC MINH",
+      "evidence": "E2E bệnh nhân ACK hiển thị còn theo dõi và không có nút resolve; API chặn PATIENT/ADMIN resolve."
+    },
+    {
+      "id": "C07",
+      "priority": "P0",
+      "title": "Chuyển tiếp có actor, đối tượng, thời gian và trạng thái",
+      "criterion": "Đối chiếu tiêu chí chi tiết trong PDF đã đọc đầu phiên; đây là chỉ mục diễn giải, không phải trích nguyên văn.",
+      "state": "ĐÃ XÁC MINH",
+      "evidence": "Test escalation ghi alert_id, actor, RECORDED_NOT_SENT; retry giữ timestamp đầu và một audit."
+    },
+    {
+      "id": "C08",
+      "priority": "P0",
+      "title": "Chuyên gia phê duyệt rulebook và nội dung y khoa",
+      "criterion": "Đối chiếu tiêu chí chi tiết trong PDF đã đọc đầu phiên; đây là chỉ mục diễn giải, không phải trích nguyên văn.",
+      "state": "PHỤ THUỘC BÊN NGOÀI",
+      "evidence": "Cần chuyên gia ký duyệt rulebook và nội dung y tế; không thể thay bằng test phần mềm."
+    },
+    {
+      "id": "D01",
+      "priority": "P0",
+      "title": "Rà soát bảy thực phẩm, số liệu và nguồn",
+      "criterion": "Đối chiếu tiêu chí chi tiết trong PDF đã đọc đầu phiên; đây là chỉ mục diễn giải, không phải trích nguyên văn.",
+      "state": "MỘT PHẦN",
+      "evidence": "Đã kiểm schema/đơn vị 7 mẫu bằng test; chưa có mã nguồn cụ thể và chuyên gia đối chiếu toàn bộ số liệu."
+    },
+    {
+      "id": "D02",
+      "priority": "P0",
+      "title": "Chuẩn hóa carbohydrate tổng/khả dụng và chất xơ",
+      "criterion": "Đối chiếu tiêu chí chi tiết trong PDF đã đọc đầu phiên; đây là chỉ mục diễn giải, không phải trích nguyên văn.",
+      "state": "ĐÃ XÁC MINH",
+      "evidence": "basis_grams=100 và AVAILABLE_TOTAL_MINUS_FIBER bắt buộc; sai định nghĩa bị từ chối."
+    },
+    {
+      "id": "D03",
+      "priority": "P0",
+      "title": "Dị ứng soy và các dị ứng hỗ trợ",
+      "criterion": "Đối chiếu tiêu chí chi tiết trong PDF đã đọc đầu phiên; đây là chỉ mục diễn giải, không phải trích nguyên văn.",
+      "state": "ĐÃ XÁC MINH",
+      "evidence": "Pytest dị ứng và E2E bệnh nhân soy không có đậu phụ; gateway truyền dị ứng hiện hành."
+    },
+    {
+      "id": "D04",
+      "priority": "P0",
+      "title": "Từ chối tư vấn cho bệnh nền không hỗ trợ",
+      "criterion": "Đối chiếu tiêu chí chi tiết trong PDF đã đọc đầu phiên; đây là chỉ mục diễn giải, không phải trích nguyên văn.",
+      "state": "ĐÃ XÁC MINH",
+      "evidence": "FinalAcceptanceTest: bệnh nền không hỗ trợ trả 422 trước khi gọi engine."
+    },
+    {
+      "id": "D05",
+      "priority": "P0",
+      "title": "Chỉ dùng phiên bản mục tiêu đã phê duyệt hiện hành",
+      "criterion": "Đối chiếu tiêu chí chi tiết trong PDF đã đọc đầu phiên; đây là chỉ mục diễn giải, không phải trích nguyên văn.",
+      "state": "ĐÃ XÁC MINH",
+      "evidence": "FinalAcceptanceTest xác nhận request engine lấy khoảng carb từ phiên bản mới nhất đã duyệt."
+    },
+    {
+      "id": "D06",
+      "priority": "P0",
+      "title": "Tối đa ba phương án CP-SAT hợp lệ có gram",
+      "criterion": "Đối chiếu tiêu chí chi tiết trong PDF đã đọc đầu phiên; đây là chỉ mục diễn giải, không phải trích nguyên văn.",
+      "state": "ĐÃ XÁC MINH",
+      "evidence": "Pytest tối ưu trả tối đa 3 phương án hợp lệ có gram; có giới hạn thời gian tìm kiếm, báo rõ khi chưa xét hết."
+    },
+    {
+      "id": "D07",
+      "priority": "P0",
+      "title": "Vô nghiệm không tạo khẩu phần sai",
+      "criterion": "Đối chiếu tiêu chí chi tiết trong PDF đã đọc đầu phiên; đây là chỉ mục diễn giải, không phải trích nguyên văn.",
+      "state": "ĐÃ XÁC MINH",
+      "evidence": "Pytest infeasible trả danh sách rỗng; không bịa khẩu phần thay thế."
+    },
+    {
+      "id": "D08",
+      "priority": "P0",
+      "title": "Backend tính lại macro, chống sửa tổng từ client",
+      "criterion": "Đối chiếu tiêu chí chi tiết trong PDF đã đọc đầu phiên; đây là chỉ mục diễn giải, không phải trích nguyên văn.",
+      "state": "ĐÃ XÁC MINH",
+      "evidence": "Backend gửi food ID/gram, tính lại qua engine; snapshot kế hoạch bảo vệ lịch sử khi catalog đổi."
+    },
+    {
+      "id": "D09",
+      "priority": "P0",
+      "title": "Đổi gram cập nhật đúng năm thành phần dinh dưỡng",
+      "criterion": "Đối chiếu tiêu chí chi tiết trong PDF đã đọc đầu phiên; đây là chỉ mục diễn giải, không phải trích nguyên văn.",
+      "state": "MỘT PHẦN",
+      "evidence": "Đã có test tính gram và E2E đổi 111g; cần kết quả lượt UI mở rộng mới nhất."
+    },
+    {
+      "id": "E01",
+      "priority": "P0",
+      "title": "Lưu lượng ăn thực tế khác khuyến nghị",
+      "criterion": "Đối chiếu tiêu chí chi tiết trong PDF đã đọc đầu phiên; đây là chỉ mục diễn giải, không phải trích nguyên văn.",
+      "state": "ĐÃ XÁC MINH",
+      "evidence": "ApiIntegrationTest lưu 150g khác kế hoạch 100g, tổng do Backend tính; E2E lưu bữa thực tế."
+    },
+    {
+      "id": "E02",
+      "priority": "P0",
+      "title": "Giờ bắt đầu bữa ăn và timezone",
+      "criterion": "Đối chiếu tiêu chí chi tiết trong PDF đã đọc đầu phiên; đây là chỉ mục diễn giải, không phải trích nguyên văn.",
+      "state": "ĐÃ XÁC MINH",
+      "evidence": "Đã chuẩn hóa giờ ăn và đo đến mili giây; test timezone/overlap đạt."
+    },
+    {
+      "id": "E03",
+      "priority": "P0",
+      "title": "Liên kết BEFORE tại -30 phút tới bắt đầu ăn",
+      "criterion": "Đối chiếu tiêu chí chi tiết trong PDF đã đọc đầu phiên; đây là chỉ mục diễn giải, không phải trích nguyên văn.",
+      "state": "ĐÃ XÁC MINH",
+      "evidence": "InfrastructureRulesTest kiểm -1800/0 giây hợp lệ, -1801/+1 giây ngoài BEFORE."
+    },
+    {
+      "id": "E04",
+      "priority": "P0",
+      "title": "Liên kết AFTER +60 tới +120 phút, xử lý chồng bữa",
+      "criterion": "Đối chiếu tiêu chí chi tiết trong PDF đã đọc đầu phiên; đây là chỉ mục diễn giải, không phải trích nguyên văn.",
+      "state": "ĐÃ XÁC MINH",
+      "evidence": "Test +3600/+7200 và ngoài biên; FinalAcceptanceTest chọn bữa gần nhất ở cả hai thứ tự nhập."
+    },
+    {
+      "id": "E05",
+      "priority": "P0",
+      "title": "Liên kết ở cả hai thứ tự nhập meal/reading",
+      "criterion": "Đối chiếu tiêu chí chi tiết trong PDF đã đọc đầu phiên; đây là chỉ mục diễn giải, không phải trích nguyên văn.",
+      "state": "ĐÃ XÁC MINH",
+      "evidence": "ApiIntegrationTest và FinalAcceptanceTest bao phủ reading trước/sau tạo meal."
+    },
+    {
+      "id": "E06",
+      "priority": "P0",
+      "title": "Ghi thuốc/vận động, không suy diễn nhân quả",
+      "criterion": "Đối chiếu tiêu chí chi tiết trong PDF đã đọc đầu phiên; đây là chỉ mục diễn giải, không phải trích nguyên văn.",
+      "state": "ĐÃ XÁC MINH",
+      "evidence": "Nhật ký lưu ghi chú thuốc/vận động; không có mô hình suy nhân quả từ ghi chú."
+    },
+    {
+      "id": "E07",
+      "priority": "P0",
+      "title": "Phân biệt nhắc hiển thị và thông báo nền",
+      "criterion": "Đối chiếu tiêu chí chi tiết trong PDF đã đọc đầu phiên; đây là chỉ mục diễn giải, không phải trích nguyên văn.",
+      "state": "CÓ MÃ, CHỜ THIẾT BỊ/DỊCH VỤ",
+      "evidence": "Đã có lập lịch native theo quyền; chưa nghiệm thu nhắc khi app đóng trên thiết bị mục tiêu."
+    },
+    {
+      "id": "F01",
+      "priority": "P0",
+      "title": "Bệnh nhân A không truy cập dữ liệu B",
+      "criterion": "Đối chiếu tiêu chí chi tiết trong PDF đã đọc đầu phiên; đây là chỉ mục diễn giải, không phải trích nguyên văn.",
+      "state": "ĐÃ XÁC MINH",
+      "evidence": "API và E2E chặn truy cập A→B, gồm export; API quản trị/catalog/notification có kiểm quyền."
+    },
+    {
+      "id": "F02",
+      "priority": "P0",
+      "title": "Phân biệt quyền chuyên môn và quản trị",
+      "criterion": "Đối chiếu tiêu chí chi tiết trong PDF đã đọc đầu phiên; đây là chỉ mục diễn giải, không phải trích nguyên văn.",
+      "state": "ĐÃ XÁC MINH",
+      "evidence": "API chặn ADMIN/PATIENT duyệt target/resolve; E2E bốn vai trò xác minh menu."
+    },
+    {
+      "id": "F03",
+      "priority": "P0",
+      "title": "Đổi mật khẩu thu hồi phiên, kiểm trên thiết bị",
+      "criterion": "Đối chiếu tiêu chí chi tiết trong PDF đã đọc đầu phiên; đây là chỉ mục diễn giải, không phải trích nguyên văn.",
+      "state": "MỘT PHẦN",
+      "evidence": "API đổi mật khẩu thu hồi phiên đạt; cần kiểm native nhiều phiên/thiết bị."
+    },
+    {
+      "id": "F04",
+      "priority": "P0",
+      "title": "Khóa tài khoản, vô hiệu phiên và audit lý do",
+      "criterion": "Đối chiếu tiêu chí chi tiết trong PDF đã đọc đầu phiên; đây là chỉ mục diễn giải, không phải trích nguyên văn.",
+      "state": "ĐÃ XÁC MINH",
+      "evidence": "AdminAndHistoryTest và smoke kiểm khóa/mở, lý do và phiên cũ không phục hồi."
+    },
+    {
+      "id": "F05",
+      "priority": "P0",
+      "title": "Rà soát lộ token/thông tin y tế trong log/storage",
+      "criterion": "Đối chiếu tiêu chí chi tiết trong PDF đã đọc đầu phiên; đây là chỉ mục diễn giải, không phải trích nguyên văn.",
+      "state": "MỘT PHẦN",
+      "evidence": "Native SecureStore, push payload không chứa glucose/tên, tắt user mặc định sinh password log; chưa phải pentest tổng thể."
+    },
+    {
+      "id": "F06",
+      "priority": "P0",
+      "title": "Phân công không trùng, kiểm quyền người chưa gán",
+      "criterion": "Đối chiếu tiêu chí chi tiết trong PDF đã đọc đầu phiên; đây là chỉ mục diễn giải, không phải trích nguyên văn.",
+      "state": "ĐÃ XÁC MINH",
+      "evidence": "Test cấp/gỡ phân công, không trùng; chuyên viên chưa gán bị từ chối."
+    },
+    {
+      "id": "G01",
+      "priority": "P1",
+      "title": "Cài/chạy Android thật và toàn bộ luồng",
+      "criterion": "Đối chiếu tiêu chí chi tiết trong PDF đã đọc đầu phiên; đây là chỉ mục diễn giải, không phải trích nguyên văn.",
+      "state": "MỘT PHẦN",
+      "evidence": "APK x86_64 đầu tiên build đạt; đang đóng gói arm64/x86 và kiểm emulator. Cần điện thoại thật để chốt mục này."
+    },
+    {
+      "id": "G02",
+      "priority": "P1",
+      "title": "SecureStore, restart và phiên hết hạn trên native",
+      "criterion": "Đối chiếu tiêu chí chi tiết trong PDF đã đọc đầu phiên; đây là chỉ mục diễn giải, không phải trích nguyên văn.",
+      "state": "CÓ MÃ, CHỜ THIẾT BỊ/DỊCH VỤ",
+      "evidence": "Session store 3 test và queue 6 test; cần kiểm restart, storage và token trên native."
+    },
+    {
+      "id": "G03",
+      "priority": "P1",
+      "title": "Menu và luồng Web theo bốn vai trò",
+      "criterion": "Đối chiếu tiêu chí chi tiết trong PDF đã đọc đầu phiên; đây là chỉ mục diễn giải, không phải trích nguyên văn.",
+      "state": "ĐÃ XÁC MINH",
+      "evidence": "7 Playwright case đã chạy qua PATIENT/DOCTOR/NUTRITIONIST/ADMIN; ảnh trong cache E2E."
+    },
+    {
+      "id": "G04",
+      "priority": "P1",
+      "title": "Figma design system nhất quán",
+      "criterion": "Đối chiếu tiêu chí chi tiết trong PDF đã đọc đầu phiên; đây là chỉ mục diễn giải, không phải trích nguyên văn.",
+      "state": "PHỤ THUỘC BÊN NGOÀI",
+      "evidence": "Có CSS hệ thống màu/khoảng cách; chưa có Figma URL/prototype trong tài khoản thiết kế."
+    },
+    {
+      "id": "G05",
+      "priority": "P1",
+      "title": "Responsive desktop/tablet/điện thoại",
+      "criterion": "Đối chiếu tiêu chí chi tiết trong PDF đã đọc đầu phiên; đây là chỉ mục diễn giải, không phải trích nguyên văn.",
+      "state": "ĐÃ XÁC MINH",
+      "evidence": "Playwright đo không tràn trang ở 390/768/1440px; ảnh viewport đã lưu. Không coi là audit mọi màn hình."
+    },
+    {
+      "id": "G06",
+      "priority": "P1",
+      "title": "Loading, empty, error và retry đủ màn hình",
+      "criterion": "Đối chiếu tiêu chí chi tiết trong PDF đã đọc đầu phiên; đây là chỉ mục diễn giải, không phải trích nguyên văn.",
+      "state": "MỘT PHẦN",
+      "evidence": "Có loading/empty/error/refresh và sync thủ công; chưa nghiệm thu đủ mọi màn hình/lỗi mạng."
+    },
+    {
+      "id": "G07",
+      "priority": "P1",
+      "title": "Accessibility: contrast, label, hit-area, keyboard",
+      "criterion": "Đối chiếu tiêu chí chi tiết trong PDF đã đọc đầu phiên; đây là chỉ mục diễn giải, không phải trích nguyên văn.",
+      "state": "MỘT PHẦN",
+      "evidence": "Đã cải thiện contrast/focus/touch targets; chưa có audit accessibility đầy đủ/thiết bị hỗ trợ."
+    },
+    {
+      "id": "G08",
+      "priority": "P1",
+      "title": "Mobile–Web đồng bộ cùng bệnh nhân/dữ liệu",
+      "criterion": "Đối chiếu tiêu chí chi tiết trong PDF đã đọc đầu phiên; đây là chỉ mục diễn giải, không phải trích nguyên văn.",
+      "state": "MỘT PHẦN",
+      "evidence": "Web/API xuyên suốt đạt; đồng bộ native–Web đang kiểm sau APK."
+    },
+    {
+      "id": "H01",
+      "priority": "P1",
+      "title": "Push thật tới thiết bị được cấp quyền",
+      "criterion": "Đối chiếu tiêu chí chi tiết trong PDF đã đọc đầu phiên; đây là chỉ mục diễn giải, không phải trích nguyên văn.",
+      "state": "CÓ MÃ, CHỜ THIẾT BỊ/DỊCH VỤ",
+      "evidence": "Có đăng ký Expo token, worker gửi; PUSH_ENABLED=false. Cần project, FCM/APNs và thiết bị cấp quyền để thử gửi thật."
+    },
+    {
+      "id": "H02",
+      "priority": "P1",
+      "title": "Phân phối có receipt, tách khỏi event alert",
+      "criterion": "Đối chiếu tiêu chí chi tiết trong PDF đã đọc đầu phiên; đây là chỉ mục diễn giải, không phải trích nguyên văn.",
+      "state": "CÓ MÃ, CHỜ THIẾT BỊ/DỊCH VỤ",
+      "evidence": "Có ticket/receipt và state riêng; mock test không thay biên nhận nhà cung cấp thật."
+    },
+    {
+      "id": "H03",
+      "priority": "P1",
+      "title": "Retry có giới hạn, backoff và chống trùng",
+      "criterion": "Đối chiếu tiêu chí chi tiết trong PDF đã đọc đầu phiên; đây là chỉ mục diễn giải, không phải trích nguyên văn.",
+      "state": "MỘT PHẦN",
+      "evidence": "Có unique alert/device, backoff, số lần thử, UNKNOWN không gửi mù; cần bổ sung fault test 429/5xx và nghiệm thu provider."
+    },
+    {
+      "id": "H04",
+      "priority": "P1",
+      "title": "Nhắc sau ăn khi app không mở",
+      "criterion": "Đối chiếu tiêu chí chi tiết trong PDF đã đọc đầu phiên; đây là chỉ mục diễn giải, không phải trích nguyên văn.",
+      "state": "CÓ MÃ, CHỜ THIẾT BỊ/DỊCH VỤ",
+      "evidence": "Có quyền notification và schedule DATE, dọn lịch khi logout; chưa xác nhận khi app background/đóng."
+    },
+    {
+      "id": "H05",
+      "priority": "P1",
+      "title": "Offline hiển thị trạng thái/thời điểm dữ liệu",
+      "criterion": "Đối chiếu tiêu chí chi tiết trong PDF đã đọc đầu phiên; đây là chỉ mục diễn giải, không phải trích nguyên văn.",
+      "state": "ĐÃ XÁC MINH",
+      "evidence": "Mobile hiển thị thời điểm cập nhật gần nhất, số chưa đồng bộ và cảnh báo dữ liệu cũ."
+    },
+    {
+      "id": "H06",
+      "priority": "P1",
+      "title": "Queue không mất/nhân đôi khi kết nối lại",
+      "criterion": "Đối chiếu tiêu chí chi tiết trong PDF đã đọc đầu phiên; đây là chỉ mục diễn giải, không phải trích nguyên văn.",
+      "state": "MỘT PHẦN",
+      "evidence": "Queue 6 test đạt: mất response, restart adapter, account isolation, concurrency, lỗi storage, giữ conflict; cần native network toggle."
+    },
+    {
+      "id": "H07",
+      "priority": "P1",
+      "title": "Dự phòng cảnh báo quan trọng và safety review",
+      "criterion": "Đối chiếu tiêu chí chi tiết trong PDF đã đọc đầu phiên; đây là chỉ mục diễn giải, không phải trích nguyên văn.",
+      "state": "MỘT PHẦN",
+      "evidence": "UI/hướng dẫn nêu không chờ app khi khẩn cấp, không bảo đảm delivery; cần safety review bởi người có trách nhiệm."
+    },
+    {
+      "id": "I01",
+      "priority": "P1",
+      "title": "Catalog 30–50 món Việt có nguồn và đơn vị",
+      "criterion": "Đối chiếu tiêu chí chi tiết trong PDF đã đọc đầu phiên; đây là chỉ mục diễn giải, không phải trích nguyên văn.",
+      "state": "PHỤ THUỘC BÊN NGOÀI",
+      "evidence": "Không tự bịa 30–50 món. Cần dataset có nguồn cụ thể và người kiểm duyệt; vẫn có 7 mẫu tham khảo."
+    },
+    {
+      "id": "I02",
+      "priority": "P1",
+      "title": "Food variant, nguồn, giống/độ chín khi có bằng chứng",
+      "criterion": "Đối chiếu tiêu chí chi tiết trong PDF đã đọc đầu phiên; đây là chỉ mục diễn giải, không phải trích nguyên văn.",
+      "state": "MỘT PHẦN",
+      "evidence": "V4 có food/version, nguồn, biến thể UNKNOWN và trạng thái duyệt; chưa có dữ liệu giống/độ chín được kiểm nghiệm."
+    },
+    {
+      "id": "I03",
+      "priority": "P1",
+      "title": "Chọn giống gạo/cách nấu/gram, cho phép không biết",
+      "criterion": "Đối chiếu tiêu chí chi tiết trong PDF đã đọc đầu phiên; đây là chỉ mục diễn giải, không phải trích nguyên văn.",
+      "state": "MỘT PHẦN",
+      "evidence": "Form catalog có cultivar UNKNOWN và gram trên meal; chưa nghiệm thu UI chọn giống gạo/cách nấu riêng cho bệnh nhân."
+    },
+    {
+      "id": "I04",
+      "priority": "P1",
+      "title": "Confidence Score có rubric, không là xác suất lâm sàng",
+      "criterion": "Đối chiếu tiêu chí chi tiết trong PDF đã đọc đầu phiên; đây là chỉ mục diễn giải, không phải trích nguyên văn.",
+      "state": "ĐÃ XÁC MINH",
+      "evidence": "Rubric 25+25+20+20+10, test score 70/90, ghi rõ không phải xác suất y khoa."
+    },
+    {
+      "id": "I05",
+      "priority": "P1",
+      "title": "Báo thiếu/sai số, không bịa GI hoặc carbohydrate",
+      "criterion": "Đối chiếu tiêu chí chi tiết trong PDF đã đọc đầu phiên; đây là chỉ mục diễn giải, không phải trích nguyên văn.",
+      "state": "ĐÃ XÁC MINH",
+      "evidence": "Metadata UNKNOWN và uncertainty UNKNOWN_NOT_QUANTIFIED; UI không bịa khoảng sai số/GI."
+    },
+    {
+      "id": "I06",
+      "priority": "P1",
+      "title": "Web quản trị nguồn/duyệt, phiên bản và audit",
+      "criterion": "Đối chiếu tiêu chí chi tiết trong PDF đã đọc đầu phiên; đây là chỉ mục diễn giải, không phải trích nguyên văn.",
+      "state": "MỘT PHẦN",
+      "evidence": "Đã có V4, API/Web version DRAFT→SOURCE_REVIEWED, audit và snapshot; JUnit đạt, chờ UI replay cuối."
+    },
+    {
+      "id": "I07",
+      "priority": "P1",
+      "title": "Giải thích target, nguồn, giới hạn và xếp hạng meal",
+      "criterion": "Đối chiếu tiêu chí chi tiết trong PDF đã đọc đầu phiên; đây là chỉ mục diễn giải, không phải trích nguyên văn.",
+      "state": "ĐÃ XÁC MINH",
+      "evidence": "Engine trả target, khoảng kcal, deviation score, source_status; UI có reason và nguồn từng món."
+    },
+    {
+      "id": "J01",
+      "priority": "P1",
+      "title": "GitHub Actions xanh cho commit bàn giao",
+      "criterion": "Đối chiếu tiêu chí chi tiết trong PDF đã đọc đầu phiên; đây là chỉ mục diễn giải, không phải trích nguyên văn.",
+      "state": "CHƯA XÁC MINH",
+      "evidence": "CI đã thêm browser/offline; chưa có URL run xanh cho commit cuối."
+    },
+    {
+      "id": "J02",
+      "priority": "P1",
+      "title": "Staging HTTPS có chứng chỉ và proxy/CORS đúng",
+      "criterion": "Đối chiếu tiêu chí chi tiết trong PDF đã đọc đầu phiên; đây là chỉ mục diễn giải, không phải trích nguyên văn.",
+      "state": "PHỤ THUỘC BÊN NGOÀI",
+      "evidence": "Có compose.https.yml/Caddy, tắt demo và cổng HTTP; cần DNS/server và chứng chỉ thực."
+    },
+    {
+      "id": "J03",
+      "priority": "P1",
+      "title": "Backup PostgreSQL và restore sang database sạch",
+      "criterion": "Đối chiếu tiêu chí chi tiết trong PDF đã đọc đầu phiên; đây là chỉ mục diễn giải, không phải trích nguyên văn.",
+      "state": "ĐÃ XÁC MINH",
+      "evidence": "backup-restore.ps1 đã tạo dump, checksum, restore DB mới và so sánh số bản ghi thành công."
+    },
+    {
+      "id": "J04",
+      "priority": "P1",
+      "title": "Metrics, health, logs và phát hiện sự cố dịch vụ",
+      "criterion": "Đối chiếu tiêu chí chi tiết trong PDF đã đọc đầu phiên; đây là chỉ mục diễn giải, không phải trích nguyên văn.",
+      "state": "MỘT PHẦN",
+      "evidence": "Có liveness/readiness, ADMIN metrics, monitor script; chưa có kênh báo sự cố ngoài máy chủ."
+    },
+    {
+      "id": "J05",
+      "priority": "P1",
+      "title": "P95, throughput và tỷ lệ lỗi ở tải mục tiêu",
+      "criterion": "Đối chiếu tiêu chí chi tiết trong PDF đã đọc đầu phiên; đây là chỉ mục diễn giải, không phải trích nguyên văn.",
+      "state": "ĐÃ XÁC MINH",
+      "evidence": "100 GET summary, concurrency 5, 0 lỗi, P95 ~81.7ms ở lần lưu; phạm vi local, không chứng nhận production."
+    },
+    {
+      "id": "J06",
+      "priority": "P1",
+      "title": "Simulator trả 404 ở production demo=false",
+      "criterion": "Đối chiếu tiêu chí chi tiết trong PDF đã đọc đầu phiên; đây là chỉ mục diễn giải, không phải trích nguyên văn.",
+      "state": "MỘT PHẦN",
+      "evidence": "DisabledDemoTest đạt; override HTTPS hardcodes DEMO_ENABLED=false; cần deployment check trên staging thật."
+    },
+    {
+      "id": "K01",
+      "priority": "P0",
+      "title": "UI E2E glucose–alert–meal–log–bác sĩ xem",
+      "criterion": "Đối chiếu tiêu chí chi tiết trong PDF đã đọc đầu phiên; đây là chỉ mục diễn giải, không phải trích nguyên văn.",
+      "state": "MỘT PHẦN",
+      "evidence": "Đã có suite UI glucose→alert→meal/log→chuyên viên; đang replay phần resolve/doctor xem meal mở rộng."
+    },
+    {
+      "id": "K02",
+      "priority": "P0",
+      "title": "E2E hai bệnh nhân mục tiêu/dị ứng khác nhau",
+      "criterion": "Đối chiếu tiêu chí chi tiết trong PDF đã đọc đầu phiên; đây là chỉ mục diễn giải, không phải trích nguyên văn.",
+      "state": "MỘT PHẦN",
+      "evidence": "API/smoke A/B đạt, UI dùng fixture soy; cần final UI đối chiếu hai hồ sơ và native."
+    },
+    {
+      "id": "K03",
+      "priority": "P0",
+      "title": "Fault demo khi Nutrition Engine dừng",
+      "criterion": "Đối chiếu tiêu chí chi tiết trong PDF đã đọc đầu phiên; đây là chỉ mục diễn giải, không phải trích nguyên văn.",
+      "state": "MỘT PHẦN",
+      "evidence": "Outage JUnit thực lỗi kết nối đạt; còn video demo khi dừng phụ trợ."
+    },
+    {
+      "id": "K04",
+      "priority": "P0",
+      "title": "Biên glucose/thời gian/UTC",
+      "criterion": "Đối chiếu tiêu chí chi tiết trong PDF đã đọc đầu phiên; đây là chỉ mục diễn giải, không phải trích nguyên văn.",
+      "state": "ĐÃ XÁC MINH",
+      "evidence": "Test 53/54/69/70, -30/+60/+120 và lân cận; UTC, nanosecond→millisecond và overlap."
+    },
+    {
+      "id": "K05",
+      "priority": "P0",
+      "title": "Simulator Start/Pause/Resume/Reset giữ dữ liệu khác",
+      "criterion": "Đối chiếu tiêu chí chi tiết trong PDF đã đọc đầu phiên; đây là chỉ mục diễn giải, không phải trích nguyên văn.",
+      "state": "ĐÃ XÁC MINH",
+      "evidence": "Simulator 7 test hiện có, JUnit reset giữ manual/meal/bệnh nhân khác; cần đối chiếu lượt client test cuối."
+    },
+    {
+      "id": "K06",
+      "priority": "P0",
+      "title": "Đối chiếu test với nguồn/commit cuối",
+      "criterion": "Đối chiếu tiêu chí chi tiết trong PDF đã đọc đầu phiên; đây là chỉ mục diễn giải, không phải trích nguyên văn.",
+      "state": "MỘT PHẦN",
+      "evidence": "Có source manifest và log từng lượt; chưa chốt commit/tag và final matrix."
+    },
+    {
+      "id": "L01",
+      "priority": "P0",
+      "title": "Đồng bộ SRS, Architecture và Use Cases",
+      "criterion": "Đối chiếu tiêu chí chi tiết trong PDF đã đọc đầu phiên; đây là chỉ mục diễn giải, không phải trích nguyên văn.",
+      "state": "MỘT PHẦN",
+      "evidence": "Có tài liệu cũ và báo cáo 6 chương mới; đang đồng bộ SRS/Architecture/Use Cases với V3/V4."
+    },
+    {
+      "id": "L02",
+      "priority": "P0",
+      "title": "Prototype Figma có luồng patient/doctor và trạng thái",
+      "criterion": "Đối chiếu tiêu chí chi tiết trong PDF đã đọc đầu phiên; đây là chỉ mục diễn giải, không phải trích nguyên văn.",
+      "state": "PHỤ THUỘC BÊN NGOÀI",
+      "evidence": "Chưa có Figma project/prototype URL; không thay HTML bằng tuyên bố đã có file Figma."
+    },
+    {
+      "id": "L03",
+      "priority": "P0",
+      "title": "Báo cáo tốt nghiệp có giới hạn và đúng mẫu",
+      "criterion": "Đối chiếu tiêu chí chi tiết trong PDF đã đọc đầu phiên; đây là chỉ mục diễn giải, không phải trích nguyên văn.",
+      "state": "MỘT PHẦN",
+      "evidence": "Có báo cáo kỹ thuật 6 chương PDF/Markdown; cần thông tin sinh viên, giảng viên và mẫu trường để chốt báo cáo tốt nghiệp."
+    },
+    {
+      "id": "L04",
+      "priority": "P0",
+      "title": "Slide vấn đề–giải pháp–kiến trúc–nghiệp vụ–test–demo",
+      "criterion": "Đối chiếu tiêu chí chi tiết trong PDF đã đọc đầu phiên; đây là chỉ mục diễn giải, không phải trích nguyên văn.",
+      "state": "ĐÃ XÁC MINH",
+      "evidence": "Đã tạo slide PDF 9 trang; nội dung giới hạn và số test theo lượt đã ghi nhận, có nguồn Markdown chỉnh sửa."
+    },
+    {
+      "id": "L05",
+      "priority": "P0",
+      "title": "Video MP4 thao tác thực dự phòng",
+      "criterion": "Đối chiếu tiêu chí chi tiết trong PDF đã đọc đầu phiên; đây là chỉ mục diễn giải, không phải trích nguyên văn.",
+      "state": "MỘT PHẦN",
+      "evidence": "Playwright đang ghi video thao tác thực; còn xuất MP4 và đối chiếu nguồn cuối."
+    },
+    {
+      "id": "L06",
+      "priority": "P0",
+      "title": "APK có checksum, cài/chạy được trên máy demo",
+      "criterion": "Đối chiếu tiêu chí chi tiết trong PDF đã đọc đầu phiên; đây là chỉ mục diễn giải, không phải trích nguyên văn.",
+      "state": "MỘT PHẦN",
+      "evidence": "Bản APK đầu build đạt; script đang đóng gói arm64/x86_64 và checksum; còn cài/chạy kiểm chứng."
+    },
+    {
+      "id": "L07",
+      "priority": "P0",
+      "title": "Seed giả lập A/B và đủ vai trò, không có dữ liệu thật",
+      "criterion": "Đối chiếu tiêu chí chi tiết trong PDF đã đọc đầu phiên; đây là chỉ mục diễn giải, không phải trích nguyên văn.",
+      "state": "ĐÃ XÁC MINH",
+      "evidence": "DemoData có A/B, bác sĩ/admin; test dùng fixture riêng, không xóa/reset database để chuẩn hóa demo."
+    },
+    {
+      "id": "L08",
+      "priority": "P0",
+      "title": "Dry-run 15 bước và phương án fallback",
+      "criterion": "Đối chiếu tiêu chí chi tiết trong PDF đã đọc đầu phiên; đây là chỉ mục diễn giải, không phải trích nguyên văn.",
+      "state": "MỘT PHẦN",
+      "evidence": "Có DEMO.md 15 bước và test xuyên suốt; chưa có ký duyệt dry-run toàn bộ trên native/Web bản cuối."
+    },
+    {
+      "id": "L09",
+      "priority": "P0",
+      "title": "Release archive, commit/tag, cấu hình và license dữ liệu",
+      "criterion": "Đối chiếu tiêu chí chi tiết trong PDF đã đọc đầu phiên; đây là chỉ mục diễn giải, không phải trích nguyên văn.",
+      "state": "MỘT PHẦN",
+      "evidence": "Có cấu hình mẫu, scripts và manifest; chưa có commit/tag/gói release cuối, còn điều kiện bên ngoài."
+    },
+    {
+      "id": "M01",
+      "priority": "P2",
+      "title": "SMBG/CGM thật có SDK/API hợp lệ và kiểm thiết bị",
+      "criterion": "Đối chiếu tiêu chí chi tiết trong PDF đã đọc đầu phiên; đây là chỉ mục diễn giải, không phải trích nguyên văn.",
+      "state": "PHỤ THUỘC BÊN NGOÀI",
+      "evidence": "Cần thiết bị SMBG/CGM và SDK/API được phép sử dụng; không dựng kết nối giả."
+    },
+    {
+      "id": "M02",
+      "priority": "P2",
+      "title": "ML có dataset hợp pháp và đánh giá độc lập/calibration",
+      "criterion": "Đối chiếu tiêu chí chi tiết trong PDF đã đọc đầu phiên; đây là chỉ mục diễn giải, không phải trích nguyên văn.",
+      "state": "PHỤ THUỘC BÊN NGOÀI",
+      "evidence": "Cần dataset hợp pháp, chia nhóm bệnh nhân và protocol đánh giá; chưa huấn luyện mô hình giả để gắn nhãn hoàn tất."
+    },
+    {
+      "id": "M03",
+      "priority": "P2",
+      "title": "Nghiên cứu hiệu quả lâm sàng có thủ tục đạo đức",
+      "criterion": "Đối chiếu tiêu chí chi tiết trong PDF đã đọc đầu phiên; đây là chỉ mục diễn giải, không phải trích nguyên văn.",
+      "state": "PHỤ THUỘC BÊN NGOÀI",
+      "evidence": "Cần chuyên gia, quy trình đạo đức và nghiên cứu; test phần mềm không thay được đánh giá lâm sàng."
+    },
+    {
+      "id": "M04",
+      "priority": "P2",
+      "title": "Vận hành dài hạn, bảo mật/pháp lý/sự cố",
+      "criterion": "Đối chiếu tiêu chí chi tiết trong PDF đã đọc đầu phiên; đây là chỉ mục diễn giải, không phải trích nguyên văn.",
+      "state": "PHỤ THUỘC BÊN NGOÀI",
+      "evidence": "Cần đơn vị vận hành, hạ tầng thật và quy trình bảo mật/pháp lý/sự cố dài hạn."
+    }
+  ]
+}

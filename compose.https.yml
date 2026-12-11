@@ -1,0 +1,22 @@
+# Use with compose.yml, never with the validation override. Requires a real DNS name.
+services:
+  backend:
+    ports: !reset []
+    environment:
+      DEMO_ENABLED: "false"
+      CORS_ORIGINS: https://${TLS_DOMAIN:?Set TLS_DOMAIN to your DNS hostname}
+  web:
+    ports: !reset []
+  caddy:
+    image: caddy:2-alpine
+    ports: ["80:80", "443:443"]
+    environment:
+      TLS_DOMAIN: ${TLS_DOMAIN:?Set TLS_DOMAIN to your DNS hostname}
+    volumes:
+      - ./ops/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+      - caddy-config:/config
+    depends_on: [web]
+volumes:
+  caddy-data:
+  caddy-config:

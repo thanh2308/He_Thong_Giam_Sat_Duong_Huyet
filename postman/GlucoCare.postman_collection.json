@@ -1,0 +1,536 @@
+{
+  "info": {
+    "name": "GlucoCare — Đồ án giám sát đường huyết",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "Chạy trong môi trường demo. Login tự lưu token vào collection variables. Các request ghi tạo dữ liệu kiểm thử, không dùng DB thật."
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8088/api/v1"
+    },
+    {
+      "key": "password",
+      "value": "Demo@123456"
+    },
+    {
+      "key": "token",
+      "value": ""
+    },
+    {
+      "key": "patientId",
+      "value": "patient-a"
+    },
+    {
+      "key": "adminToken",
+      "value": ""
+    },
+    {
+      "key": "clinicianId",
+      "value": ""
+    }
+  ],
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{token}}",
+        "type": "string"
+      }
+    ]
+  },
+  "item": [
+    {
+      "name": "01 Login bệnh nhân A",
+      "request": {
+        "auth": {
+          "type": "noauth"
+        },
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"email\":\"patient.a@glucocare.vn\",\"password\":\"{{password}}\"}"
+        },
+        "url": "{{baseUrl}}/auth/login"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Login OK',()=>pm.response.to.have.status(200));",
+              "if(pm.response.code===200) pm.collectionVariables.set('token',pm.response.json().token);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "02 Hồ sơ và mục tiêu",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/patients/{{patientId}}"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Profile OK',()=>{pm.response.to.have.status(200);pm.expect(pm.response.json().target.version).to.be.above(0);});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "03 Nhập 6.1 mmol/L",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"value\":6.1,\"unit\":\"mmol/L\",\"measuredAt\":\"{{$isoTimestamp}}\",\"context\":\"PRE_MEAL\",\"source\":\"MANUAL\",\"quality\":\"VALID\",\"symptoms\":\"\",\"needsAssistance\":false,\"idempotencyKey\":\"{{$guid}}\"}"
+        },
+        "url": "{{baseUrl}}/patients/{{patientId}}/readings"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Đổi đơn vị đúng',()=>{pm.response.to.have.status(200);pm.expect(pm.response.json().value_mgdl).to.eql(109.9);});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "04 Lịch sử glucose",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/patients/{{patientId}}/readings"
+      }
+    },
+    {
+      "name": "05 Simulator hạ mức 1",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"step\":0,\"runId\":\"{{$guid}}\",\"startedAt\":\"{{$isoTimestamp}}\",\"scenario\":\"low\"}"
+        },
+        "url": "{{baseUrl}}/patients/{{patientId}}/demo/step"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('65 mg/dL',()=>{pm.response.to.have.status(200);pm.expect(pm.response.json().value_mgdl).to.eql(65);});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "06 Simulator hạ mức 2",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"step\":0,\"runId\":\"{{$guid}}\",\"startedAt\":\"{{$isoTimestamp}}\",\"scenario\":\"critical\"}"
+        },
+        "url": "{{baseUrl}}/patients/{{patientId}}/demo/step"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('48 mg/dL',()=>{pm.response.to.have.status(200);pm.expect(pm.response.json().value_mgdl).to.eql(48);});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "07 Danh sách cảnh báo",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/patients/{{patientId}}/alerts"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Có cảnh báo mức 1/2',()=>{pm.response.to.have.status(200);const rows=pm.response.json();pm.expect(rows.some(a=>a.rule_code==='LOW_LEVEL_1')).to.be.true;pm.expect(rows.some(a=>a.rule_code==='LOW_LEVEL_2')).to.be.true;});",
+              "if(pm.response.code===200 && pm.response.json().length) pm.collectionVariables.set('alertId',pm.response.json()[0].id);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "08 Xác nhận đã xem",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"status\":\"ACKNOWLEDGED\"}"
+        },
+        "url": "{{baseUrl}}/patients/{{patientId}}/alerts/{{alertId}}"
+      }
+    },
+    {
+      "name": "09 Gợi ý khẩu phần",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/patients/{{patientId}}/meal-plans"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Ba phương án',()=>{pm.response.to.have.status(200);pm.expect(pm.response.json().plans).to.have.length(3);});",
+              "if(pm.response.code===200 && pm.response.json().plans.length){const p=pm.response.json().plans[0];pm.collectionVariables.set('planId',p.id);pm.collectionVariables.set('mealItems',JSON.stringify(p.items.map(f=>({food_id:f.food_id,grams:f.grams}))));}"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "10 Nhật ký bữa ăn thực tế",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"planId\":\"{{planId}}\",\"startedAt\":\"{{$isoTimestamp}}\",\"items\":{{mealItems}},\"notes\":\"Postman demo\"}"
+        },
+        "url": "{{baseUrl}}/patients/{{patientId}}/meal-logs"
+      }
+    },
+    {
+      "name": "11 Liên kết bữa và glucose",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/patients/{{patientId}}/meal-logs"
+      }
+    },
+    {
+      "name": "12 Chặn xem bệnh nhân B",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/patients/patient-b"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('RBAC 403',()=>pm.response.to.have.status(403));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "13 Đăng xuất",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/auth/logout"
+      }
+    },
+    {
+      "name": "14 Quản trị tài khoản và phân công",
+      "description": "Chỉ dùng demo. Tạo và khóa một chuyên viên giả lập; không khóa tài khoản A/B hoặc bác sĩ demo.",
+      "auth": {
+        "type": "bearer",
+        "bearer": [
+          {
+            "key": "token",
+            "value": "{{adminToken}}",
+            "type": "string"
+          }
+        ]
+      },
+      "item": [
+        {
+          "name": "01 Đăng nhập quản trị",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/auth/login",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"email\":\"admin@glucocare.vn\",\"password\":\"{{password}}\"}"
+            },
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+                  "pm.test('Chỉ chạy trong demo',()=>pm.expect(pm.response.json().demo).to.eql(true));",
+                  "if(pm.response.code===200){pm.collectionVariables.set('adminToken',pm.response.json().token);if(!pm.response.json().demo)pm.execution.setNextRequest(null);}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "02 Danh sách tài khoản phân trang",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/admin/users?size=2"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+                  "pm.test('Danh sách không có password hash',()=>{const data=pm.response.json();pm.expect(data.items.length).to.be.at.most(2);pm.expect(data.items.every(u=>!('password_hash' in u))).to.eql(true);});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "03 Tạo chuyên viên giả lập",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/admin/users",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"email\":\"postman-{{$guid}}@example.test\",\"name\":\"Chuyên viên Postman giả lập\",\"role\":\"NUTRITIONIST\",\"initialPassword\":\"{{password}}\"}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+                  "if(pm.response.code===200)pm.collectionVariables.set('clinicianId',pm.response.json().id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "04 Thêm phân công cho bệnh nhân A",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/admin/assignments",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"clinicianId\":\"{{clinicianId}}\",\"patientId\":\"patient-a\"}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('HTTP 200',()=>pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "05 Xem phân công",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/admin/assignments"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+                  "pm.test('Có phân công vừa tạo',()=>pm.expect(pm.response.json().some(c=>c.clinician_id===pm.collectionVariables.get('clinicianId')&&c.patient_id==='patient-a')).to.eql(true));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "06 Gỡ phân công thử nghiệm",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/admin/assignments/{{clinicianId}}/patient-a"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('HTTP 200',()=>pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "07 Khóa tài khoản chuyên viên giả lập",
+          "request": {
+            "method": "PATCH",
+            "url": "{{baseUrl}}/admin/users/{{clinicianId}}/status",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"enabled\":false,\"reason\":\"Hoàn tất Postman demo\"}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+                  "pm.test('Tài khoản đã khóa',()=>pm.expect(pm.response.json().enabled).to.eql(false));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "08 Thống kê glucose phía server",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/patients/patient-a/readings/summary"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+                  "pm.test('Là thống kê theo số bản ghi',()=>pm.expect(pm.response.json().metric).to.eql('READING_COUNT_NOT_CGM_TIME_IN_RANGE')); "
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "09 Lịch sử đo phân trang",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/patients/patient-a/readings/page?size=2"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+                  "pm.test('Trang tối đa 2 dòng',()=>pm.expect(pm.response.json().items.length).to.be.at.most(2));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "10 Xem audit",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/admin/audit?size=10"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('HTTP 200',()=>pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "11 Đăng xuất quản trị",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/auth/logout"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('HTTP 200',()=>pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

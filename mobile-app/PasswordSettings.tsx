@@ -1,0 +1,8 @@
+import { useState } from 'react';
+import { Pressable, Text, TextInput, View } from 'react-native';
+
+export default function PasswordSettings({ submit, busy }: { submit:(oldPassword:string,newPassword:string)=>Promise<void>;busy:boolean }) {
+  const [oldPassword,setOld]=useState(''),[newPassword,setNew]=useState(''),[confirmation,setConfirmation]=useState('');
+  const valid=newPassword.length>=10&&newPassword===confirmation&&oldPassword.length>0;
+  return <View style={{marginTop:20,padding:20,borderRadius:15,backgroundColor:'#fff',gap:12}}><Text style={{fontWeight:'700',fontSize:17,color:'#21483d'}}>Đổi mật khẩu</Text>{([{label:'Mật khẩu hiện tại',value:oldPassword,change:setOld},{label:'Mật khẩu mới (ít nhất 10 ký tự)',value:newPassword,change:setNew},{label:'Xác nhận mật khẩu mới',value:confirmation,change:setConfirmation}]).map(field=><View key={field.label}><Text style={{fontSize:12,color:'#577666',marginBottom:7}}>{field.label}</Text><TextInput accessibilityLabel={field.label} secureTextEntry value={field.value} onChangeText={field.change} maxLength={72} style={{padding:13,borderWidth:1,borderColor:'#dce7df',borderRadius:9}}/></View>)}{confirmation.length>0&&confirmation!==newPassword&&<Text style={{color:'#b5443b'}}>Mật khẩu xác nhận không khớp.</Text>}<Pressable accessibilityRole="button" disabled={busy||!valid} onPress={()=>void submit(oldPassword,newPassword)} style={{padding:14,borderRadius:10,backgroundColor:'#0b786b',opacity:busy||!valid?.4:1}}><Text style={{color:'white',textAlign:'center'}}>Đổi mật khẩu & đăng xuất các phiên</Text></Pressable><Text style={{fontSize:11,lineHeight:18,color:'#819589'}}>Sau khi đổi mật khẩu, tất cả phiên đăng nhập của bạn sẽ được thu hồi.</Text></View>;
+}

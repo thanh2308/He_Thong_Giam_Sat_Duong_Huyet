@@ -1,0 +1,44 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-glucocare}
+      POSTGRES_USER: ${POSTGRES_USER:-glucocare}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Copy .env.example to .env and set a password}
+    volumes: ["postgres-data:/var/lib/postgresql/data"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+  nutrition:
+    build: ./nutrition-engine
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8001/health')"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+  backend:
+    build: ./backend
+    environment:
+      DATABASE_URL: jdbc:postgresql://postgres:5432/${POSTGRES_DB:-glucocare}
+      POSTGRES_USER: ${POSTGRES_USER:-glucocare}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      NUTRITION_URL: http://nutrition:8001
+      PUSH_ENABLED: ${PUSH_ENABLED:-false}
+      EXPO_PUSH_ACCESS_TOKEN: ${EXPO_PUSH_ACCESS_TOKEN:-}
+      DEMO_ENABLED: ${DEMO_ENABLED:-false}
+      DEMO_PASSWORD: ${DEMO_PASSWORD:-}
+      ADMIN_BOOTSTRAP_EMAIL: ${ADMIN_BOOTSTRAP_EMAIL:-}
+      ADMIN_BOOTSTRAP_PASSWORD: ${ADMIN_BOOTSTRAP_PASSWORD:-}
+      CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost:5173}
+    ports: ["${API_PORT:-8088}:8080"]
+    depends_on:
+      postgres: { condition: service_healthy }
+      nutrition: { condition: service_healthy }
+  web:
+    build: { context: ., dockerfile: doctor-web/Dockerfile }
+    ports: ["5173:8080"]
+    depends_on: [backend]
+volumes:
+  postgres-data:

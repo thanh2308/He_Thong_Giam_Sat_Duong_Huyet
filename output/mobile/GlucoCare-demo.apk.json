@@ -1,0 +1,8 @@
+﻿{
+    "built_at":  "2026-11-04T10:42:46.7583365Z",
+    "api_url":  "http://10.0.2.2:8089/api/v1",
+    "architectures":  "arm64-v8a,x86_64",
+    "demo_cleartext":  true,
+    "signing":  "Android template debug key: test distribution only",
+    "sha256":  "C09134AC4D904FF7743761D0834065797904D958D91958831A1DF55237E37A5D"
+}

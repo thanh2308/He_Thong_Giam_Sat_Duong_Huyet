@@ -1,0 +1,10 @@
+# Separate ports/project keep validation independent of a running local demo.
+services:
+  postgres:
+    ports: ["127.0.0.1:55432:5432"]
+  backend:
+    ports: !override ["8089:8080"]
+    environment:
+      CORS_ORIGINS: http://localhost:5180,http://127.0.0.1:5180
+  web:
+    ports: !override ["5180:8080"]

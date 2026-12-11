@@ -1,0 +1,92 @@
+A01|Dựng lại Docker Compose đủ bốn thành phần
+A02|Chạy lại Backend tests trên H2
+A03|Chạy Backend tests trên PostgreSQL riêng
+A04|Chạy lại kiểm thử Python Nutrition Engine
+A05|Chạy lại Postman/Newman qua Nginx
+A06|Build Web và typecheck Mobile
+A07|Đánh dấu baseline bằng commit/tag và tài liệu
+B01|Chuyển đổi mg/dL và mmol/L, giữ dữ liệu gốc
+B02|Thời điểm đo, UTC và đầy đủ bối cảnh
+B03|Idempotency khi gửi lại kết quả
+B04|Phân biệt source và quality, không giả kết nối thiết bị
+B05|Đối chiếu biểu đồ Web và Mobile
+B06|Đối chiếu thống kê toàn bộ bộ lọc
+B07|Xuất trang hoặc toàn bộ CSV, giới hạn 10.000
+B08|Phân biệt tỷ lệ mẫu và CGM time-in-range
+C01|Ngưỡng 53/54/69/70 mg/dL
+C02|Tăng glucose theo bối cảnh và mục tiêu cá nhân
+C03|Dữ liệu quá khứ/nghi vấn không thành push trực tiếp
+C04|Cảnh báo độc lập Nutrition Engine
+C05|Vòng đời cảnh báo và vai trò
+C06|ACK không tự giải quyết cảnh báo
+C07|Chuyển tiếp có actor, đối tượng, thời gian và trạng thái
+C08|Chuyên gia phê duyệt rulebook và nội dung y khoa
+D01|Rà soát bảy thực phẩm, số liệu và nguồn
+D02|Chuẩn hóa carbohydrate tổng/khả dụng và chất xơ
+D03|Dị ứng soy và các dị ứng hỗ trợ
+D04|Từ chối tư vấn cho bệnh nền không hỗ trợ
+D05|Chỉ dùng phiên bản mục tiêu đã phê duyệt hiện hành
+D06|Tối đa ba phương án CP-SAT hợp lệ có gram
+D07|Vô nghiệm không tạo khẩu phần sai
+D08|Backend tính lại macro, chống sửa tổng từ client
+D09|Đổi gram cập nhật đúng năm thành phần dinh dưỡng
+E01|Lưu lượng ăn thực tế khác khuyến nghị
+E02|Giờ bắt đầu bữa ăn và timezone
+E03|Liên kết BEFORE tại -30 phút tới bắt đầu ăn
+E04|Liên kết AFTER +60 tới +120 phút, xử lý chồng bữa
+E05|Liên kết ở cả hai thứ tự nhập meal/reading
+E06|Ghi thuốc/vận động, không suy diễn nhân quả
+E07|Phân biệt nhắc hiển thị và thông báo nền
+F01|Bệnh nhân A không truy cập dữ liệu B
+F02|Phân biệt quyền chuyên môn và quản trị
+F03|Đổi mật khẩu thu hồi phiên, kiểm trên thiết bị
+F04|Khóa tài khoản, vô hiệu phiên và audit lý do
+F05|Rà soát lộ token/thông tin y tế trong log/storage
+F06|Phân công không trùng, kiểm quyền người chưa gán
+G01|Cài/chạy Android thật và toàn bộ luồng
+G02|SecureStore, restart và phiên hết hạn trên native
+G03|Menu và luồng Web theo bốn vai trò
+G04|Figma design system nhất quán
+G05|Responsive desktop/tablet/điện thoại
+G06|Loading, empty, error và retry đủ màn hình
+G07|Accessibility: contrast, label, hit-area, keyboard
+G08|Mobile–Web đồng bộ cùng bệnh nhân/dữ liệu
+H01|Push thật tới thiết bị được cấp quyền
+H02|Phân phối có receipt, tách khỏi event alert
+H03|Retry có giới hạn, backoff và chống trùng
+H04|Nhắc sau ăn khi app không mở
+H05|Offline hiển thị trạng thái/thời điểm dữ liệu
+H06|Queue không mất/nhân đôi khi kết nối lại
+H07|Dự phòng cảnh báo quan trọng và safety review
+I01|Catalog 30–50 món Việt có nguồn và đơn vị
+I02|Food variant, nguồn, giống/độ chín khi có bằng chứng
+I03|Chọn giống gạo/cách nấu/gram, cho phép không biết
+I04|Confidence Score có rubric, không là xác suất lâm sàng
+I05|Báo thiếu/sai số, không bịa GI hoặc carbohydrate
+I06|Web quản trị nguồn/duyệt, phiên bản và audit
+I07|Giải thích target, nguồn, giới hạn và xếp hạng meal
+J01|GitHub Actions xanh cho commit bàn giao
+J02|Staging HTTPS có chứng chỉ và proxy/CORS đúng
+J03|Backup PostgreSQL và restore sang database sạch
+J04|Metrics, health, logs và phát hiện sự cố dịch vụ
+J05|P95, throughput và tỷ lệ lỗi ở tải mục tiêu
+J06|Simulator trả 404 ở production demo=false
+K01|UI E2E glucose–alert–meal–log–bác sĩ xem
+K02|E2E hai bệnh nhân mục tiêu/dị ứng khác nhau
+K03|Fault demo khi Nutrition Engine dừng
+K04|Biên glucose/thời gian/UTC
+K05|Simulator Start/Pause/Resume/Reset giữ dữ liệu khác
+K06|Đối chiếu test với nguồn/commit cuối
+L01|Đồng bộ SRS, Architecture và Use Cases
+L02|Prototype Figma có luồng patient/doctor và trạng thái
+L03|Báo cáo tốt nghiệp có giới hạn và đúng mẫu
+L04|Slide vấn đề–giải pháp–kiến trúc–nghiệp vụ–test–demo
+L05|Video MP4 thao tác thực dự phòng
+L06|APK có checksum, cài/chạy được trên máy demo
+L07|Seed giả lập A/B và đủ vai trò, không có dữ liệu thật
+L08|Dry-run 15 bước và phương án fallback
+L09|Release archive, commit/tag, cấu hình và license dữ liệu
+M01|SMBG/CGM thật có SDK/API hợp lệ và kiểm thiết bị
+M02|ML có dataset hợp pháp và đánh giá độc lập/calibration
+M03|Nghiên cứu hiệu quả lâm sàng có thủ tục đạo đức
+M04|Vận hành dài hạn, bảo mật/pháp lý/sự cố
